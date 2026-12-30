@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08060d">
+<title>BambuTV</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="camera" class="focusable" tabindex="0" role="button" aria-label="Caméra, plein écran">
+    <video-rtc id="player"></video-rtc>
+    <div id="camera-msg"><strong id="camera-title">Connexion à la caméra…</strong><span id="camera-help"></span></div>
+    <div id="mini"><b id="mini-pct"></b><span id="mini-text"></span></div>
+  </section>
+
+  <section id="progress" aria-label="Progression">
+    <div class="row"><h1 id="file"></h1><span id="state"></span></div>
+    <div id="bar"><div id="fill"></div></div>
+    <div class="row figures">
+      <div id="pct"></div>
+      <dl>
+        <div><dt>Temps restant</dt><dd id="remaining"></dd></div>
+        <div><dt>Fin estimée</dt><dd id="eta"></dd></div>
+        <div><dt>Couche</dt><dd id="layer"></dd></div>
+        <div><dt>Vitesse</dt><dd id="speed"></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <aside id="panel" aria-label="État de l'imprimante">
+    <section id="temps">
+      <div><span>Buse</span><b id="t-nozzle"></b><i id="g-nozzle"></i></div>
+      <div><span>Plateau</span><b id="t-bed"></b><i id="g-bed"></i></div>
+      <div><span>Chambre</span><b id="t-chamber"></b><i id="g-chamber"></i></div>
+    </section>
+    <section id="fans" aria-label="Ventilateurs"></section>
+    <section id="ams" aria-label="AMS"></section>
+    <section id="alerts" class="focusable" tabindex="-1" role="button" aria-label="Alertes" hidden></section>
+  </aside>
+</main>
+<div id="dialog" role="dialog" aria-label="Alertes de l'imprimante" hidden><div id="dialog-list"></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
