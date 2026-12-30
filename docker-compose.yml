@@ -1,0 +1,24 @@
+services:
+  bambutv:
+    build: .
+    image: bambutv
+    # Réseau de l'hôte : WebRTC a besoin de l'adresse réelle du Pi.
+    network_mode: host
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=1m,mode=1777"]
+    volumes: ["./.env:/app/.env:ro"]
+    environment:
+      GOMEMLIMIT: 48MiB
+      # Heure des journaux
+      TZ: Europe/Paris
+    mem_limit: 160m
+    healthcheck:
+      test: ["CMD", "/app/bambutv", "-health", "http://127.0.0.1:${HTTP_PORT:-8080}/healthz"]
+      interval: 60s
+      timeout: 15s
+      start_period: 20s
+    logging:
+      options: {max-size: "2m", max-file: "2"}
